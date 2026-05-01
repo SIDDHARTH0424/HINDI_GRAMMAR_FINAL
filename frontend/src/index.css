@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Noto Sans Devanagari", sans-serif;
+  --color-ink: #1d1b19;
+  --color-paper: #f7f1e8;
+  --color-paper-dark: #171412;
+  --color-panel: #fffaf2;
+  --color-panel-dark: #221d1a;
+  --color-accent: #0f766e;
+  --color-grammar: #dc2626;
+  --color-spelling: #ea580c;
+  --color-style: #2563eb;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-display);
+  background:
+    radial-gradient(circle at top left, rgba(15, 118, 110, 0.14), transparent 30%),
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.12), transparent 28%),
+    linear-gradient(180deg, #f8f3ea 0%, #efe6d7 100%);
+  color: var(--color-ink);
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.1), transparent 28%),
+    radial-gradient(circle at top right, rgba(96, 165, 250, 0.12), transparent 26%),
+    linear-gradient(180deg, #100e0c 0%, #1b1613 100%);
+  color: #f8ecda;
+}
+
+/* ─── Loading pulse border ─── */
+.pulse-border {
+  animation: pulseBorder 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseBorder {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.35); }
+  50% { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12); border-color: rgba(59, 130, 246, 0.75); }
+}
+
+/* ─── Error marks — underline only, no background boxes ─── */
+.error-mark {
+  cursor: pointer;
+  padding: 0 0.05rem;
+  transition: all 150ms ease;
+  border-radius: 0.15rem;
+}
+
+.error-mark[data-kind="grammar"] {
+  text-decoration: underline wavy var(--color-grammar);
+  text-underline-offset: 0.22rem;
+  text-decoration-thickness: 1.5px;
+}
+
+.error-mark[data-kind="spelling"] {
+  text-decoration: underline wavy var(--color-spelling);
+  text-underline-offset: 0.22rem;
+  text-decoration-thickness: 1.5px;
+}
+
+.error-mark[data-kind="style"] {
+  text-decoration: underline dashed var(--color-style);
+  text-underline-offset: 0.22rem;
+  text-decoration-thickness: 1.5px;
+}
+
+.error-mark[data-active="true"] {
+  background-color: rgba(15, 118, 110, 0.14);
+  outline: 2px solid rgba(15, 118, 110, 0.4);
+  border-radius: 0.25rem;
+}
+
+/* ─── Editor placeholder ─── */
+[contenteditable][data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: #a8a29e;
+  pointer-events: none;
+  font-style: italic;
+}
+
+.dark [contenteditable][data-placeholder]:empty::before {
+  color: #57534e;
+}
+
+/* ─── Tooltip animation ─── */
+@keyframes tooltip-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* ─── Badge pulse on new errors ─── */
+@keyframes badge-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.2); }
+}
+
+.animate-pulse-badge {
+  animation: badge-pulse 0.4s ease;
+}
+
+/* ─── Status dot pulse ─── */
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+.animate-pulse {
+  animation: dot-pulse 1s ease-in-out infinite;
+}
+
+/* ─── Smooth transitions on interactive elements ─── */
+button, a {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 100ms ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* ─── Scrollbar styling ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 999px; }
+.dark ::-webkit-scrollbar-thumb { background: #44403c; }
+
+/* ─── Responsive: mobile layout ─── */
+@media (max-width: 768px) {
+  /* Stack to single column handled by Tailwind grid-cols-1 */
+
+  /* Toolbar: collapse labels to icons only */
+  .editor-toolbar-label { display: none; }
+
+  /* Error tooltip → bottom sheet */
+  .tooltip-fixed {
+    position: fixed !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    border-radius: 1.5rem 1.5rem 0 0 !important;
+    animation: slide-up 250ms ease !important;
+  }
+
+  @keyframes slide-up {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+}
+
+/* ─── Score bar animation ─── */
+@keyframes fill-bar {
+  from { width: 0%; }
+}
+
+.score-bar-animated {
+  animation: fill-bar 600ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* ─── Toast slide up ─── */
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}

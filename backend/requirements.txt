@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+stanza
+indicnlp
+python-levenshtein
+tqdm
+requests
+huggingface_hub
+python-dotenv
+pytest
+indic-nlp-library>=0.91

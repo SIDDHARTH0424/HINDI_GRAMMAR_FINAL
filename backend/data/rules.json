@@ -1,0 +1,72 @@
+[
+  {
+    "id": "GENDER_001",
+    "name": "लिंग भेद",
+    "description": "विशेषण और संज्ञा का लिंग मेल नहीं खाता",
+    "severity": "error",
+    "examples": {
+      "wrong": "अच्छा लड़की",
+      "correct": "अच्छी लड़की"
+    }
+  },
+  {
+    "id": "VIBHAKTI_001",
+    "name": "विभक्ति त्रुटि",
+    "description": "ने, का, के, की का उपयोग वाक्य संरचना के अनुसार नहीं है",
+    "severity": "error",
+    "examples": {
+      "wrong": "राम के किताब",
+      "correct": "राम की किताब"
+    }
+  },
+  {
+    "id": "VERB_001",
+    "name": "क्रिया रूप",
+    "description": "कर्ता के पुरुष या वचन के अनुसार क्रिया नहीं बदली गई",
+    "severity": "error",
+    "examples": {
+      "wrong": "वे जाता है",
+      "correct": "वे जाते हैं"
+    }
+  },
+  {
+    "id": "VERB_002",
+    "name": "कर्ता-क्रिया मेल",
+    "description": "कर्ता के लिंग के अनुसार क्रिया का रूप गलत है",
+    "severity": "error",
+    "examples": {
+      "wrong": "लड़कियाँ खेलता है",
+      "correct": "लड़कियाँ खेलती हैं"
+    }
+  },
+  {
+    "id": "POST_001",
+    "name": "गलत परसर्ग",
+    "description": "गति सूचक क्रिया के साथ अनुपयुक्त परसर्ग का प्रयोग",
+    "severity": "warning",
+    "examples": {
+      "wrong": "घर में जाना",
+      "correct": "घर जाना"
+    }
+  },
+  {
+    "id": "STYLE_001",
+    "name": "दोहराव",
+    "description": "कम दूरी में एक ही शब्द दोहराया गया है",
+    "severity": "suggestion",
+    "examples": {
+      "wrong": "यह यह किताब",
+      "correct": "यह किताब"
+    }
+  },
+  {
+    "id": "PUNCT_001",
+    "name": "विराम चिह्न",
+    "description": "वाक्य का अंत पूर्ण विराम '।' से होना चाहिए",
+    "severity": "warning",
+    "examples": {
+      "wrong": "मैं घर गया",
+      "correct": "मैं घर गया।"
+    }
+  }
+]
